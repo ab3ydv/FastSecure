@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/code
+    env_file:
+      - ./backend/.env
+    restart: always
+
+  # For the frontend, since it is vanilla JS/HTML, 
+  # we can serve it using a simple nginx container
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    restart: always
